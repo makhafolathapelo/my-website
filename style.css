@@ -1,0 +1,82 @@
+/* Core Styling Variables */
+:root {
+    --primary-color: midnightblue;
+    --accent-color: royalblue;
+    --bg-color: lightsteelblue;
+    --card-bg: white;
+    --text-main: darkslateblue;
+    --radius: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-main); padding: 30px; display: flex; justify-content: center; }
+
+.container { background: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 1100px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+
+header { text-align: center; margin-bottom: 30px; }
+h1 { color: var(--primary-color); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Search */
+.search-box { display: flex; gap: 15px; margin-bottom: 30px; }
+input#countryInput { flex: 1; padding: 15px; border: 2px solid silver; border-radius: var(--radius); font-size: 16px; transition: border 0.3s; }
+input#countryInput:focus { border-color: var(--accent-color); outline: none; }
+
+button#searchBtn { padding: 15px 30px; background-color: var(--primary-color); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: bold; text-transform: uppercase; }
+button#searchBtn:hover { background-color: var(--accent-color); }
+
+/* Dashboard Grid */
+.grid-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 25px; }
+.column { display: flex; flex-direction: column; gap: 25px; }
+
+@media (max-width: 900px) { .grid-layout { grid-template-columns: 1fr; } }
+
+/* Cards */
+.card { background: ghostwhite; padding: 25px; border-radius: 10px; border: 1px solid gainsboro; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+.center-text { text-align: center; }
+#flagImg { width: 100%; max-width: 220px; border-radius: 4px; border: 1px solid silver; margin-bottom: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+ul { list-style: none; margin-top: 15px; }
+li { margin-bottom: 10px; font-size: 15px; border-bottom: 1px solid whitesmoke; padding-bottom: 5px; }
+
+/* Map */
+.map-card { display: flex; flex-direction: column; gap: 15px; }
+.map-link-btn { display: inline-block; margin-top: 15px; padding: 14px 28px; background-color: var(--primary-color); color: white; text-decoration: none; border-radius: var(--radius); font-weight: bold; font-size: 15px; text-align: center; transition: background-color 0.2s; }
+.map-link-btn:hover { background-color: var(--accent-color); }
+
+/* Currency Converter */
+.money-card { display: flex; flex-direction: column; gap: 10px; }
+.calculator-inputs { display: flex; gap: 8px; margin-top: 10px; }
+.calculator-inputs input, .calculator-inputs select { flex: 1; padding: 10px; border: 1px solid silver; border-radius: 4px; font-size: 14px; }
+.action-btn { padding: 10px; background-color: var(--accent-color); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 12px; }
+.money-text { color: green; font-size: 28px; margin-top: 10px; font-weight: bold; font-family: monospace; }
+
+/* Loader & Alerts */
+.loader { border: 5px solid whitesmoke; border-top: 5px solid var(--accent-color); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 30px auto; }
+.alert { padding: 20px; text-align: center; border-radius: var(--radius); background: mistyrose; color: crimson; font-weight: bold; margin-bottom: 20px; }
+.hidden { display: none; }
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.dashboard { animation: fadeIn 0.5s ease-in; }
+
+/* Section Title */
+.section-title { margin-top: 40px; margin-bottom: 20px; color: var(--primary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; }
+
+/* Bottom Grid */
+.grid-two-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+@media (max-width: 1000px) { .grid-two-bottom { grid-template-columns: 1fr; } }
+
+/* Wiki Summary */
+.scroll-box { margin-top: 15px; height: 200px; overflow-y: auto; padding-right: 10px; font-size: 14px; line-height: 1.6; color: slategray; }
+.scroll-box::-webkit-scrollbar { width: 6px; }
+.scroll-box::-webkit-scrollbar-track { background: whitesmoke; border-radius: 4px; }
+.scroll-box::-webkit-scrollbar-thumb { background: lightblue; border-radius: 4px; }
+.scroll-box::-webkit-scrollbar-thumb:hover { background: lightslategray; }
+
+/* Holidays */
+.holiday-list li { background: mistyrose; color: crimson; padding: 10px; border-radius: 4px; border-left: 4px solid darkred; font-weight: bold; font-size: 13px; }
+
+.subtitle { font-size: 13px; color: slategray; margin-top: 5px; }

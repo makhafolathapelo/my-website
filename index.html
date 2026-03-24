@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Information Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>🌐<br>
+			Country Information Website</h1>
+			<p style="color:darkorange">Explore Every Nation</p>
+        </header>
+
+        <section class="search-box">
+            <input type="text" id="countryInput" placeholder="Enter country name..." aria-label="Search">
+            <button id="searchBtn">EXPLORE</button>
+        </section>
+
+        <div id="loader" class="loader hidden"></div>
+        <div id="errorMsg" class="alert error hidden">Country not found. Please try again.</div>
+
+        <section id="dashboard" class="dashboard hidden">
+
+            <div class="grid-layout">
+                <div class="column">
+                    <article class="card center-text">
+                        <img id="flagImg" src="" alt="National Flag">
+                        <h2 id="countryName">Country Name</h2>
+                    </article>
+
+                    <article class="card">
+                        <h3>Basic Info</h3>
+                        <ul>
+                            <li><strong>Capital:</strong> <span id="capitalCity">-</span></li>
+                            <li><strong>Population:</strong> <span id="population">-</span></li>
+                            <li><strong>Currency:</strong> <span id="targetCurrencyDisplay">-</span></li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="column">
+                    <article class="card map-card">
+                        <h3>Location</h3>
+                        <a id="mapLink" href="#" target="_blank" class="map-link-btn">🗺️ View on Map</a>
+                    </article>
+
+                    <article class="card money-card">
+                        <h3>Currency Converter</h3>
+                        <div class="calculator-inputs">
+                            <input type="number" id="calcAmount" placeholder="Amount" value="1000">
+                            <select id="baseCurrency">
+                                <option value="USD" selected>USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="ZAR">ZAR</option>
+                            </select>
+                        </div>
+                        <button id="convertBtn" class="action-btn">Convert</button>
+                        <h2 id="exchangeOutput" class="money-text">...</h2>
+                    </article>
+                </div>
+            </div>
+
+            <h2 class="section-title">More Information</h2>
+            <div class="grid-two-bottom">
+                <article class="card">
+                    <h3>About</h3>
+                    <div id="wikiSummary" class="scroll-box">Loading summary...</div>
+                </article>
+
+                <article class="card">
+                    <h3>Upcoming Public Holidays</h3>
+                    <p class="subtitle">Next 3 National Holidays</p>
+                    <ul id="holidayList" class="holiday-list">
+                        <li>Loading holidays...</li>
+                    </ul>
+                </article>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
